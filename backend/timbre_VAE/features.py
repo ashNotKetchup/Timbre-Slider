@@ -91,7 +91,9 @@ def _feature_workers(n_files):
     requested = str(setting('devices', 'feature_workers')).strip().lower()
     if requested not in ('', 'auto'):
         return max(1, int(requested))
-    return max(1, min(n_files, (os.cpu_count() or 2) - 1))
+    # At most 4: each worker loads its own torch and AudioCommons models and a whole clip, and more
+    # at once could run the machine out of memory (workers then die without an error message)
+    return max(1, min(n_files, (os.cpu_count() or 2) - 1, 4))
 
 
 def _features_in_parallel(jobs, workers):

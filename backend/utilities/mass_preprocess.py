@@ -17,6 +17,7 @@ def mass_preprocess(sample_folder, model, label=None, feature_types=None, sr=441
     ]
     results = {}
     
+    sample_folder = os.path.normpath(sample_folder)   # 'Foley/' would otherwise give an empty cache name
     compute_types = [t for t in feature_types if t not in ('pca', 'PCA')]
     if compute_types:
         feature_save_base = os.path.join(

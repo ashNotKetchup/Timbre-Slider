@@ -114,6 +114,9 @@ _last_loaded_features = {
 def handle_request_load_folder(message):
     global feature_paths, folder_path, audio_path, _last_loaded_features
     folder_path = message.get('content')
+    if folder_path:
+        # Max sends folders with a trailing slash; without normpath the cache name loses the folder name
+        folder_path = os.path.normpath(folder_path)
     print(f"[load] Folder: {folder_path}")
     if not folder_path or not os.path.isdir(folder_path):
         return {"type": "error", "content": f"Invalid folder path: {folder_path}"}
