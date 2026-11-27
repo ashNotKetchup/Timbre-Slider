@@ -7,7 +7,7 @@ devices:
                            # M-series Mac). If it fails on the GPU, it switches to the CPU and says so.
   training: auto           # auto | mps | cuda | cpu. auto: times a few batches on each device the
                            # machine has and trains on the fastest.
-  feature_workers: auto    # processes for feature extraction. auto: one per CPU core but one
+  feature_workers: 3       # processes for feature extraction. auto: one per CPU core but one
                            # (never more than the number of files); 1 = one file at a time.
 
 training:                  # train_vae() arguments used when the app retrains
